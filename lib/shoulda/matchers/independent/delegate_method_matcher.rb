@@ -53,6 +53,20 @@ module Shoulda
       # is the *delegating method*, PostOffice is the *delegate object*, and
       # PostOffice#deliver is the *delegate method*.
       #
+      # The target can also be a class or module with a singleton method:
+      #
+      #     class Registry
+      #       def self.lookup; end
+      #     end
+      #
+      #     class Catalog
+      #       delegate :lookup, to: Registry
+      #     end
+      #
+      #     expect(Catalog.new).to delegate_method(:lookup).to(Registry)
+      #
+      # Use `allow_nil` only with reader methods, not class or module targets.
+      #
       # #### Qualifiers
       #
       # ##### as
@@ -220,7 +234,7 @@ module Shoulda
           ensure_delegate_object_has_been_specified!
 
           subject_has_delegating_method? &&
-            subject_has_delegate_object_reader_method? &&
+            subject_has_delegate_target? &&
             subject_delegates_to_delegate_object_correctly? &&
             subject_handles_nil_delegate_object? &&
             subject_handles_private_delegation?
@@ -370,7 +384,11 @@ module Shoulda
         end
 
         def formatted_delegate_object_reader_method_name(options = {})
-          formatted_method_name_for(delegate_object_reader_method, options)
+          if delegate_target_is_module?
+            delegate_object_reader_method.to_s
+          else
+            formatted_method_name_for(delegate_object_reader_method, options)
+          end
         end
 
         def formatted_method_name_for(method_name, options)
@@ -413,8 +431,16 @@ module Shoulda
           end
         end
 
-        def subject_has_delegate_object_reader_method?
-          subject.respond_to?(delegate_object_reader_method, true)
+        def delegate_target_is_module?
+          delegate_object_reader_method.is_a?(Module)
+        end
+
+        def subject_has_delegate_target?
+          if delegate_target_is_module?
+            delegate_object_reader_method.respond_to?(delegate_method)
+          else
+            subject.respond_to?(delegate_object_reader_method, true)
+          end
         end
 
         def ensure_delegate_object_has_been_specified!
@@ -439,7 +465,9 @@ module Shoulda
 
         def subject_handles_nil_delegate_object?
           @subject_handled_nil_delegate_object =
-            if expects_to_allow_nil_delegate_object?
+            if expects_to_allow_nil_delegate_object? && delegate_target_is_module?
+              false
+            elsif expects_to_allow_nil_delegate_object?
               begin
                 call_delegating_method_with_delegate_method_returning(nil)
                 true
@@ -488,18 +516,44 @@ module Shoulda
         end
 
         def call_delegating_method_with_delegate_method_returning(value)
-          register_subject_double_collection_to(value)
-
-          Doublespeak.with_doubles_activated do
+          with_stubbed_delegate_target(value) do
             subject.public_send(delegating_method, *delegated_arguments)
           end
         end
 
         def privately_call_delegating_method_with_delegate_method_returning(value)
-          register_subject_double_collection_to(value)
-
-          Doublespeak.with_doubles_activated do
+          with_stubbed_delegate_target(value) do
             subject.__send__(delegating_method, *delegated_arguments)
+          end
+        end
+
+        def with_stubbed_delegate_target(value, &block)
+          if delegate_target_is_module?
+            with_stubbed_module_method(&block)
+          else
+            register_subject_double_collection_to(value)
+            Doublespeak.with_doubles_activated(&block)
+          end
+        end
+
+        def with_stubbed_module_method
+          singleton = delegate_object_reader_method.singleton_class
+          method_name = delegate_method
+          original = singleton.instance_method(method_name)
+          double = delegate_object
+
+          singleton.define_method(method_name) do |*args, &block|
+            double.__send__(method_name, *args, &block)
+          end
+
+          begin
+            yield
+          ensure
+            if original.owner == singleton
+              singleton.define_method(method_name, original)
+            else
+              singleton.remove_method(method_name)
+            end
           end
         end
 
