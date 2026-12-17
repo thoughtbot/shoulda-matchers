@@ -112,13 +112,11 @@ module Shoulda
       #
       # ##### with_arguments
       #
-      # Use `with_arguments` to assert that the delegate method is called with
-      # certain arguments. Note that this qualifier can only be used when the
-      # delegating method takes no arguments; it does not support delegating
-      # or delegate methods that take arbitrary arguments.
+      # The matcher passes the arguments given to `with_arguments` to the
+      # delegating method and checks that it forwards them to the delegate.
       #
-      # Here, when Courier#deliver_package calls PostOffice#deliver_package, it
-      # adds an options hash:
+      # Here, Courier#deliver_package forwards the options hash to
+      # PostOffice#deliver_package:
       #
       #     class Courier
       #       attr_reader :post_office
@@ -127,8 +125,8 @@ module Shoulda
       #         @post_office = PostOffice.new
       #       end
       #
-      #       def deliver_package
-      #         post_office.deliver_package(expedited: true)
+      #       def deliver_package(options)
+      #         post_office.deliver_package(options)
       #       end
       #     end
       #
