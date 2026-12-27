@@ -135,11 +135,18 @@ module Shoulda
                    else [-1, 0, 1].map { |sign| option_value + (diff_to_compare * sign) }
                    end
 
-          if @matcher.given_numeric_column?
+          if @matcher.given_numeric_column? || option_value.is_a?(Time) ||
+             !attribute_typecasts?
             values
           else
             values.map(&:to_s)
           end
+        end
+
+        def attribute_typecasts?
+          RailsShim.supports_full_attributes_api?(model) &&
+            !RailsShim.attribute_type_for(model, attribute).
+              instance_of?(::ActiveModel::Type::Value)
         end
 
         def diffs_when_string(diff_to_compare)

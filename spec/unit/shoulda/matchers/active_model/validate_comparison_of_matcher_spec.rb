@@ -2734,6 +2734,42 @@ or equal to 2023-01-01, but this could not be proved.
     end
   end
 
+  context 'when comparing with a time that has a fraction of a second' do
+    it 'accepts' do
+      time = Time.utc(2023, 1, 1, 12, 30, 15.5r)
+      record = build_record_validating_comparison(
+        column_type: :datetime,
+        greater_than_or_equal_to: time,
+      )
+
+      expect(record).to validate_comparison.is_greater_than_or_equal_to(time)
+    end
+  end
+
+  context 'when the attribute is a plain accessor' do
+    it 'accepts' do
+      model = define_class('Example') do
+        include ActiveModel::Model
+        attr_accessor :attr
+
+        validates_comparison_of :attr, greater_than: 10
+      end
+
+      expect(model.new).to validate_comparison.is_greater_than(10)
+    end
+  end
+
+  context 'when the attribute has no type' do
+    it 'accepts' do
+      date = Date.new(2023, 1, 1)
+      model = define_active_model_class('Example', accessors: [:attr]) do
+        validates_comparison_of :attr, less_than_or_equal_to: date
+      end
+
+      expect(model.new).to validate_comparison.is_less_than_or_equal_to(date)
+    end
+  end
+
   context 'qualified with allow_nil' do
     context 'and validating with allow_nil' do
       it 'accepts' do
