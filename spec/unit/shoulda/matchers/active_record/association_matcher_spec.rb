@@ -2282,6 +2282,21 @@ Expected Parent to have a has_many association called children through conceptio
       end.to fail_with_message_including('missing columns: person_id, relative_id')
     end
 
+    if postgresql?
+      it 'accepts a join table derived from schema-qualified table names' do
+        define_model :relative, {}, table_name: 'public.relatives'
+        define_model :person, {}, table_name: 'public.people' do
+          has_and_belongs_to_many :relatives
+        end
+        create_table :people_relatives, id: false do |t|
+          t.references :person
+          t.references :relative
+        end
+
+        expect(Person.new).to have_and_belong_to_many(:relatives)
+      end
+    end
+
     it 'accepts an association whose join table name the database truncated' do
       define_model :technical_and_organisational_security_measure
       define_model :data_protection_processing_activity do
