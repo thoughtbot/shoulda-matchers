@@ -86,7 +86,7 @@ module Shoulda
               derived = join_table_name.to_s
               candidates =
                 [derived, derived[0, connection.max_identifier_length]].uniq
-              candidates.detect { |name| connection.data_sources.include?(name) }
+              candidates.detect { |name| connection.data_source_exists?(name) }
             end
           end
 
