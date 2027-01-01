@@ -888,6 +888,12 @@ could not be proved.
       expect(validating_presence(strict: true)).to matcher.strict
     end
 
+    it 'respects a custom errors.format translation' do
+      stubbing_translations('errors.format' => '%{attribute}%{message}') do
+        expect(validating_presence(strict: true)).to matcher.strict
+      end
+    end
+
     it 'rejects with the correct failure message when the :strict options do not match' do
       assertion = lambda do
         expect(validating_presence(strict: false)).to matcher.strict
