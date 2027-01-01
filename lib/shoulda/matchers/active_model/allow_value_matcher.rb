@@ -657,7 +657,10 @@ pass, or do something else entirely.
 
         def default_expected_message
           if expects_strict?
-            "#{human_attribute_name} #{default_attribute_message}"
+            instance.errors.full_message(
+              attribute_to_check_message_against.to_sym,
+              default_attribute_message,
+            )
           else
             default_attribute_message
           end
@@ -682,12 +685,6 @@ pass, or do something else entirely.
 
         def model_name
           instance.class.to_s.underscore
-        end
-
-        def human_attribute_name
-          instance.class.human_attribute_name(
-            attribute_to_check_message_against,
-          )
         end
       end
     end
