@@ -9,7 +9,7 @@ module Shoulda
     module ActiveModel
       # The `validate_inclusion_of` matcher tests usage of the
       # `validates_inclusion_of` validation, asserting that an attribute can
-      # take a allowlist of values and cannot take values outside of this list.
+      # take an allowlist of values and cannot take values outside of this list.
       #
       # If your allowlist is an array of values, use `in_array`:
       #

@@ -2,8 +2,8 @@ module Shoulda
   module Matchers
     module ActiveModel
       # The `validate_length_of` matcher tests usage of the
-      # `validates_length_of` matcher. Note that this matcher is intended to be
-      # used against string columns and associations and not integer columns.
+      # `validates_length_of` validation. Note that this matcher is intended to
+      # be used against string columns and associations and not integer columns.
       #
       # #### Qualifiers
       #
@@ -109,7 +109,7 @@ module Shoulda
       # ##### is_at_least + is_at_most
       #
       # Use `is_at_least` and `is_at_most` together to test usage of the `:in`
-      # option. This qualifies also works for associations.
+      # option. This qualifier also works for associations.
       #
       #     class User
       #       include ActiveModel::Model
@@ -270,6 +270,7 @@ module Shoulda
       #
       #     class User
       #       include ActiveModel::Model
+      #       include ActiveModel::Attributes
       #       attribute :arr, array: true
       #
       #       validates_length_of :arr, minimum: 15

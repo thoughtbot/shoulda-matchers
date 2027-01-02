@@ -86,7 +86,7 @@ module Shoulda
       #           it do
       #             foo = Foo.new
       #             foo.bar = "baz"
-      #             # This will raise an AttributeChangedValueError since `foo.bar` is now "123"
+      #             # This will raise an AttributeChangedValueError since `foo.bar` is still "baz"
       #             expect(foo).not_to allow_value(nil).for(:bar)
       #           end
       #         end
@@ -280,7 +280,7 @@ module Shoulda
       #       it do
       #         should allow_value('Broncos', 'Titans').
       #           for(:sports_team).
-      #           with_message('Must be either a Broncos or Titans fan',
+      #           with_message('Must be either a Broncos fan or a Titans fan',
       #             against: :chosen_sports_team
       #           )
       #       end
@@ -290,7 +290,7 @@ module Shoulda
       #     class UserProfileTest < ActiveSupport::TestCase
       #       should allow_value('Broncos', 'Titans').
       #         for(:sports_team).
-      #         with_message('Must be either a Broncos or Titans fan',
+      #         with_message('Must be either a Broncos fan or a Titans fan',
       #           against: :chosen_sports_team
       #         )
       #     end

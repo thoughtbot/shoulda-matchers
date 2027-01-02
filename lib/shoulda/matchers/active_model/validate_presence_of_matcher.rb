@@ -61,43 +61,43 @@ module Shoulda
       #
       # Use `allow_nil` if your model has an optional attribute.
       #
-      #   class Robot
-      #     include ActiveModel::Model
-      #     attr_accessor :nickname
+      #     class Robot
+      #       include ActiveModel::Model
+      #       attr_accessor :nickname
       #
-      #     validates_presence_of :nickname, allow_nil: true
-      #   end
+      #       validates_presence_of :nickname, allow_nil: true
+      #     end
       #
-      #   # RSpec
-      #   RSpec.describe Robot, type: :model do
-      #     it { should validate_presence_of(:nickname).allow_nil }
-      #   end
+      #     # RSpec
+      #     RSpec.describe Robot, type: :model do
+      #       it { should validate_presence_of(:nickname).allow_nil }
+      #     end
       #
-      #   # Minitest (Shoulda)
-      #   class RobotTest < ActiveSupport::TestCase
-      #     should validate_presence_of(:nickname).allow_nil
-      #   end
+      #     # Minitest (Shoulda)
+      #     class RobotTest < ActiveSupport::TestCase
+      #       should validate_presence_of(:nickname).allow_nil
+      #     end
       #
       # #### allow_blank
       #
       # Use `allow_blank` to assert that the attribute allows blank.
       #
-      #   class Robot
-      #     include ActiveModel::Model
-      #     attr_accessor :nickname
+      #     class Robot
+      #       include ActiveModel::Model
+      #       attr_accessor :nickname
       #
-      #     validates_presence_of :nickname, allow_blank: true
-      #   end
+      #       validates_presence_of :nickname, allow_blank: true
+      #     end
       #
-      #   # RSpec
-      #   RSpec.describe Robot, type: :model do
-      #     it { should validate_presence_of(:nickname).allow_blank }
-      #   end
+      #     # RSpec
+      #     RSpec.describe Robot, type: :model do
+      #       it { should validate_presence_of(:nickname).allow_blank }
+      #     end
       #
-      #   # Minitest (Shoulda)
-      #   class RobotTest < ActiveSupport::TestCase
-      #     should validate_presence_of(:nickname).allow_blank
-      #   end
+      #     # Minitest (Shoulda)
+      #     class RobotTest < ActiveSupport::TestCase
+      #       should validate_presence_of(:nickname).allow_blank
+      #     end
       #
       # ##### on
       #

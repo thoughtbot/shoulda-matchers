@@ -35,7 +35,7 @@ module Shoulda
       #           t.string :name
       #         end
       #
-      #         add_index :blogs, :user_id, :name
+      #         add_index :blogs, [:user_id, :name]
       #       end
       #     end
       #
@@ -93,15 +93,15 @@ module Shoulda
       #
       #     # RSpec
       #     RSpec.describe Blog, type: :model do
-      #       it { should have_db_index(:name).unique }
-      #       it { should have_db_index(:name).unique(true) }   # if you want to be explicit
+      #       it { should have_db_index(:domain).unique }
+      #       it { should have_db_index(:domain).unique(true) }   # if you want to be explicit
       #       it { should have_db_index(:user_id).unique(false) }
       #     end
       #
       #     # Minitest (Shoulda)
       #     class BlogTest < ActiveSupport::TestCase
-      #       should have_db_index(:name).unique
-      #       should have_db_index(:name).unique(true)   # if you want to be explicit
+      #       should have_db_index(:domain).unique
+      #       should have_db_index(:domain).unique(true)   # if you want to be explicit
       #       should have_db_index(:user_id).unique(false)
       #     end
       #

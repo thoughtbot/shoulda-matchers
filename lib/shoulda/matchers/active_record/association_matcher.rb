@@ -296,7 +296,7 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     describe Person
+      #     describe Person do
       #       it { should belong_to(:organization).inverse_of(:employees) }
       #     end
       #
@@ -315,7 +315,7 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     describe Person
+      #     describe Person do
       #       it { should belong_to(:organization).required }
       #     end
       #
@@ -344,7 +344,7 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     describe Person
+      #     describe Person do
       #       it { should belong_to(:organization).without_validating_presence }
       #     end
       #
@@ -363,7 +363,7 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     describe Person
+      #     describe Person do
       #       it { should belong_to(:organization).optional }
       #     end
       #
@@ -458,7 +458,7 @@ module Shoulda
       #     # Minitest (Shoulda)
       #     class VehicleTest < ActiveSupport::TestCase
       #       should have_delegated_type(:drivable).
-      #         conditions(everyone_is_perfect: false)
+      #         conditions(with_wheels: true)
       #     end
       #
       # ##### order
@@ -466,7 +466,7 @@ module Shoulda
       # Use `order` if your association is defined with a scope that sets the
       # `order` clause.
       #
-      #     class Person < ActiveRecord::Base
+      #     class Vehicle < ActiveRecord::Base
       #       delegated_type :drivable, types: %w(Car Truck), scope: -> { order('wheels desc') }
       #     end
       #
@@ -624,7 +624,7 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     describe Vehicle
+      #     describe Vehicle do
       #       it { should have_delegated_type(:drivable).inverse_of(:vehicle) }
       #     end
       #
@@ -643,7 +643,7 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     describe Vehicle
+      #     describe Vehicle do
       #       it { should have_delegated_type(:drivable).required }
       #     end
       #
@@ -672,7 +672,7 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     describe Vehicle
+      #     describe Vehicle do
       #       it { should have_delegated_type(:drivable).without_validating_presence }
       #     end
       #
@@ -691,7 +691,7 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     describe Vehicle
+      #     describe Vehicle do
       #       it { should have_delegated_type(:drivable).optional }
       #     end
       #
@@ -710,7 +710,7 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     describe Vehicle
+      #     describe Vehicle do
       #       it { should have_delegated_type(:drivable).deprecated }
       #     end
       #
@@ -998,7 +998,7 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     describe Organization
+      #     describe Organization do
       #       it { should have_many(:employees).inverse_of(:company) }
       #     end
       #
@@ -1221,7 +1221,7 @@ module Shoulda
       #
       # ##### validate
       #
-      # Use `validate` to assert that the the `:validate` option was specified.
+      # Use `validate` to assert that the `:validate` option was specified.
       #
       #     class Person < ActiveRecord::Base
       #       has_one :parking_card, validate: false
@@ -1265,7 +1265,7 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     describe Person
+      #     describe Person do
       #       it { should have_one(:brain).required }
       #     end
       #
@@ -1448,7 +1448,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class AccountTest < ActiveSupport::TestCase
+      #     class PublisherTest < ActiveSupport::TestCase
       #       should have_and_belong_to_many(:advertisers).autosave(true)
       #     end
       #
@@ -1467,7 +1467,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class AccountTest < ActiveSupport::TestCase
+      #     class PublisherTest < ActiveSupport::TestCase
       #       should have_and_belong_to_many(:advertisers).deprecated(true)
       #     end
       #

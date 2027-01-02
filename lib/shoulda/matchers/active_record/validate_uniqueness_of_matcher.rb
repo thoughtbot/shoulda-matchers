@@ -120,7 +120,7 @@ module Shoulda
       # Use `with_message` if you are using a custom validation message.
       #
       #     class Post < ActiveRecord::Base
-      #       validates :title, uniqueness: true, message: 'Please choose another title'
+      #       validates :title, uniqueness: { message: 'Please choose another title' }
       #     end
       #
       #     # RSpec
@@ -207,14 +207,14 @@ module Shoulda
       #     end
       #
       #     # RSpec
-      #     RSpec.describe Post, type: :model do
+      #     RSpec.describe User, type: :model do
       #       it do
       #         should validate_uniqueness_of(:email).ignoring_case_sensitivity
       #       end
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class PostTest < ActiveSupport::TestCase
+      #     class UserTest < ActiveSupport::TestCase
       #       should validate_uniqueness_of(:email).ignoring_case_sensitivity
       #     end
       #

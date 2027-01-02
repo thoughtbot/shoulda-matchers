@@ -21,7 +21,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class User < ActiveSupport::TestCase
+      #     class UserTest < ActiveSupport::TestCase
       #       should normalize(:email).from(" ME@XYZ.COM\n").to("me@xyz.com")
       #     end
       #
@@ -39,7 +39,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class User < ActiveSupport::TestCase
+      #     class UserTest < ActiveSupport::TestCase
       #       should normalize(:email, :handle).from(" Example\n").to("example")
       #     end
       #
@@ -58,7 +58,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class User < ActiveSupport::TestCase
+      #     class UserTest < ActiveSupport::TestCase
       #       should normalize(:name).from("jane doe").to("Jane Doe")
       #       should normalize(:name).from(nil).to("Untitled")
       #     end
