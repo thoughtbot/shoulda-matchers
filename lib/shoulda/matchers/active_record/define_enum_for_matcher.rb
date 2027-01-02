@@ -113,7 +113,7 @@ module Shoulda
       #         backed_by_column_of_type(:string)
       #     end
       #
-      ## ##### with_prefix
+      # ##### with_prefix
       #
       # Use `with_prefix` to test that the enum is defined with a `_prefix`
       # option (Rails 6+ only). Can take either a boolean or a symbol:
@@ -132,7 +132,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class ProcessTest < ActiveSupport::TestCase
+      #     class IssueTest < ActiveSupport::TestCase
       #       should define_enum_for(:status).
       #         with_values([:open, :closed]).
       #         with_prefix(:old)
@@ -157,7 +157,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class ProcessTest < ActiveSupport::TestCase
+      #     class IssueTest < ActiveSupport::TestCase
       #       should define_enum_for(:status).
       #         with_values([:open, :closed]).
       #         with_suffix
@@ -182,7 +182,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class ProcessTest < ActiveSupport::TestCase
+      #     class IssueTest < ActiveSupport::TestCase
       #       should define_enum_for(:status).
       #         without_scopes
       #     end
@@ -207,7 +207,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class ProcessTest < ActiveSupport::TestCase
+      #     class IssueTest < ActiveSupport::TestCase
       #       should define_enum_for(:status).
       #         with_default(:closed)
       #     end
@@ -230,7 +230,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class ProcessTest < ActiveSupport::TestCase
+      #     class IssueTest < ActiveSupport::TestCase
       #       should define_enum_for(:status).
       #         validating
       #     end
@@ -248,7 +248,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class ProcessTest < ActiveSupport::TestCase
+      #     class IssueTest < ActiveSupport::TestCase
       #       should define_enum_for(:status).
       #         validating(allowing_nil: true)
       #     end
@@ -270,7 +270,7 @@ module Shoulda
       #     end
       #
       #     # Minitest (Shoulda)
-      #     class ProcessTest < ActiveSupport::TestCase
+      #     class IssueTest < ActiveSupport::TestCase
       #       should define_enum_for(:status).
       #         without_instance_methods
       #     end

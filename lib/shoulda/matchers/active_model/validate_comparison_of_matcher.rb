@@ -29,6 +29,7 @@ module Shoulda
       #
       #     class Person
       #       include ActiveModel::Model
+      #       include ActiveModel::Attributes
       #       attribute :number_of_dependents, :integer
       #       attr_accessor :number_of_dependents
       #
@@ -51,13 +52,14 @@ module Shoulda
       #
       # ##### is_less_than
       #
-      # Use `is_less_than` to test usage of the the `:less_than` option. This
+      # Use `is_less_than` to test usage of the `:less_than` option. This
       # asserts that the attribute can take a value which is less than the
       # given value and cannot take a value which is greater than or equal to
-      # it. It can also accept methods or procs that returns a given value.
+      # it. It can also accept methods or procs that return a given value.
       #
       #     class Person
       #       include ActiveModel::Model
+      #       include ActiveModel::Attributes
       #       attribute :number_of_cars, :integer
       #       attr_accessor :number_of_cars
       #
@@ -88,7 +90,7 @@ module Shoulda
       # `:less_than_or_equal_to` option. This asserts that the attribute can
       # take a value which is less than or equal to the given value and cannot
       # take a value which is greater than it. It can also accept methods or
-      # procs that returns a given value.
+      # procs that return a given value.
       #
       #     class Person
       #       include ActiveModel::Model
@@ -120,6 +122,7 @@ module Shoulda
       #
       #     class Person
       #       include ActiveModel::Model
+      #       include ActiveModel::Attributes
       #       attribute :birth_date, :date
       #       attr_accessor :birth_date
       #
@@ -146,10 +149,11 @@ module Shoulda
       # Use `is_greater_than` to test usage of the `:greater_than` option.
       # This asserts that the attribute can take a value which is greater than
       # the given value and cannot take a value less than or equal to it.
-      # It can also accept methods or procs that returns a given value.
+      # It can also accept methods or procs that return a given value.
       #
       #     class Person
       #       include ActiveModel::Model
+      #       include ActiveModel::Attributes
       #       attribute :legal_age, :integer
       #       attr_accessor :legal_age
       #
@@ -175,10 +179,11 @@ module Shoulda
       # Use `is_equal_to` to test usage of the `:equal_to` option. This asserts
       # that the attribute can take a value which is equal to the given value
       # and cannot take a value which is not equal. It can also accept methods or
-      # procs that returns a given value.
+      # procs that return a given value.
       #
       #     class Person
       #       include ActiveModel::Model
+      #       include ActiveModel::Attributes
       #       attribute :favorite_color, :string
       #       attr_accessor :favorite_color
       #
@@ -231,7 +236,7 @@ module Shoulda
       #       include ActiveModel::Model
       #       attr_accessor :number_of_dependents
       #
-      #       validates_comparison_of :number_of_dependents, greater_than: 0
+      #       validates_comparison_of :number_of_dependents, greater_than: 0,
       #         message: 'Number of dependents must be a number'
       #     end
       #

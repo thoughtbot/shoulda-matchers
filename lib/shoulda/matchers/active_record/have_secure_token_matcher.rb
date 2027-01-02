@@ -4,7 +4,7 @@ module Shoulda
       # The `have_secure_token` matcher tests usage of the
       # `has_secure_token` macro.
       #
-      #     class User < ActiveRecord
+      #     class User < ActiveRecord::Base
       #       has_secure_token
       #       has_secure_token :auth_token
       #     end
@@ -28,7 +28,7 @@ module Shoulda
       # By default, this matcher tests that an index is defined on your token
       # column. Use `ignoring_check_for_db_index` if this is not the case.
       #
-      #     class User < ActiveRecord
+      #     class User < ActiveRecord::Base
       #       has_secure_token :auth_token
       #     end
       #

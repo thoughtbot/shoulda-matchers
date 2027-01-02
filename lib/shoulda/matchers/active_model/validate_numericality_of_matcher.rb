@@ -72,7 +72,7 @@ module Shoulda
       #
       # ##### is_less_than
       #
-      # Use `is_less_than` to test usage of the the `:less_than` option. This
+      # Use `is_less_than` to test usage of the `:less_than` option. This
       # asserts that the attribute can take a number which is less than the
       # given value and cannot take a number which is greater than or equal to
       # it.
@@ -234,7 +234,7 @@ module Shoulda
       # ##### even
       #
       # Use `even` to test usage of the `:even` option. This asserts that the
-      # attribute can take odd numbers and cannot take even ones.
+      # attribute can take even numbers and cannot take odd ones.
       #
       #     class Person
       #       include ActiveModel::Model
@@ -284,7 +284,7 @@ module Shoulda
       #
       #     class Person
       #       include ActiveModel::Model
-      #       attr_accessor :legal_age
+      #       attr_accessor :birth_month
       #
       #       validates_numericality_of :birth_month, in: 1..12
       #     end

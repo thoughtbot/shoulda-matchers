@@ -70,7 +70,7 @@ module Shoulda
       #     # Minitest (Shoulda)
       #     class PostsControllerTest < ActionController::TestCase
       #       context 'GET #index' do
-      #         setup { get :show }
+      #         setup { get :index }
       #
       #         should set_flash[:foo]
       #         should_not set_flash[:bar]
@@ -95,7 +95,7 @@ module Shoulda
       #
       #         it { should set_flash.to('A candy bar') }
       #         it { should set_flash.to(/bar/) }
-      #         it { should set_flash[:foo].to('bar') }
+      #         it { should set_flash[:foo].to('A candy bar') }
       #         it { should_not set_flash[:foo].to('something else') }
       #       end
       #     end
@@ -103,11 +103,11 @@ module Shoulda
       #     # Minitest (Shoulda)
       #     class PostsControllerTest < ActionController::TestCase
       #       context 'GET #index' do
-      #         setup { get :show }
+      #         setup { get :index }
       #
       #         should set_flash.to('A candy bar')
       #         should set_flash.to(/bar/)
-      #         should set_flash[:foo].to('bar')
+      #         should set_flash[:foo].to('A candy bar')
       #         should_not set_flash[:foo].to('something else')
       #       end
       #     end
@@ -136,7 +136,7 @@ module Shoulda
       #
       #     # Minitest (Shoulda)
       #     class PostsControllerTest < ActionController::TestCase
-      #       context 'GET #index' do
+      #       context 'GET #show' do
       #         setup { get :show }
       #
       #         should set_flash.now

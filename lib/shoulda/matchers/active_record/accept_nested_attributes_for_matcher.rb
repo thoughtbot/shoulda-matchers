@@ -13,7 +13,7 @@ module Shoulda
       #       it { should accept_nested_attributes_for(:doors) }
       #     end
       #
-      #     # Minitest (Shoulda) (using Shoulda)
+      #     # Minitest (Shoulda)
       #     class CarTest < ActiveSupport::TestCase
       #       should accept_nested_attributes_for(:doors)
       #     end

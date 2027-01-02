@@ -93,7 +93,7 @@ module Shoulda
       #       should validate_absence_of(:arms, :legs)
       #     end
       #
-      # @return [ValidateAbsenceOfMatcher}
+      # @return [ValidateAbsenceOfMatcher]
       #
       def validate_absence_of(*attrs)
         MatcherCollection.build(attrs) { |attr| ValidateAbsenceOfMatcher.new(attr) }

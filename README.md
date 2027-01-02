@@ -415,7 +415,7 @@ about any of them, make sure to [consult the documentation][rubydocs]!
   tests usage of the `enum` macro.
 - **[have_and_belong_to_many](lib/shoulda/matchers/active_record/association_matcher.rb)**
   tests your `has_and_belongs_to_many` associations.
-- **[have_delegated_type](lib/shoulda/matchers/active_record/association_matcher.rb#L687)**
+- **[have_delegated_type](lib/shoulda/matchers/active_record/association_matcher.rb#L400)**
   tests usage of the `delegated_type` macro.
 - **[have_db_column](lib/shoulda/matchers/active_record/have_db_column_matcher.rb)**
   tests that the table that backs your model has a specific column.
@@ -423,11 +423,11 @@ about any of them, make sure to [consult the documentation][rubydocs]!
   tests that the table that backs your model has an index on a specific column.
 - **[have_implicit_order_column](lib/shoulda/matchers/active_record/have_implicit_order_column.rb)**
   tests usage of `implicit_order_column`.
-- **[have_many](lib/shoulda/matchers/active_record/association_matcher.rb#L328)**
+- **[have_many](lib/shoulda/matchers/active_record/association_matcher.rb#L728)**
   tests your `has_many` associations.
 - **[have_many_attached](lib/shoulda/matchers/active_record/have_attached_matcher.rb)**
   tests your `has_many_attached` associations.
-- **[have_one](lib/shoulda/matchers/active_record/association_matcher.rb#L598)**
+- **[have_one](lib/shoulda/matchers/active_record/association_matcher.rb#L1036)**
   tests your `has_one` associations.
 - **[have_one_attached](lib/shoulda/matchers/active_record/have_attached_matcher.rb)**
   tests your `has_one_attached` associations.
@@ -440,7 +440,7 @@ about any of them, make sure to [consult the documentation][rubydocs]!
 - **[validate_uniqueness_of](lib/shoulda/matchers/active_record/validate_uniqueness_of_matcher.rb)**
   tests usage of `validates_uniqueness_of`.
 - **[normalize](lib/shoulda/matchers/active_record/normalize_matcher.rb)** tests
-  usage of the `normalize` macro
+  usage of the `normalizes` macro.
 - **[encrypt](lib/shoulda/matchers/active_record/encrypt_matcher.rb)**
   tests usage of the `encrypts` macro.
 
@@ -468,7 +468,7 @@ about any of them, make sure to [consult the documentation][rubydocs]!
   makes assertions on the `flash` hash.
 - **[use_after_action](lib/shoulda/matchers/action_controller/callback_matcher.rb#L29)**
   tests that an `after_action` callback is defined in your controller.
-- **[use_around_action](lib/shoulda/matchers/action_controller/callback_matcher.rb#L75)**
+- **[use_around_action](lib/shoulda/matchers/action_controller/callback_matcher.rb#L54)**
   tests that an `around_action` callback is defined in your controller.
 - **[use_before_action](lib/shoulda/matchers/action_controller/callback_matcher.rb#L4)**
   tests that a `before_action` callback is defined in your controller.

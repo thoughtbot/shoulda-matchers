@@ -70,7 +70,7 @@ module Shoulda
       #     # Minitest (Shoulda)
       #     class PostsControllerTest < ActionController::TestCase
       #       context 'GET #index' do
-      #         setup { get :show }
+      #         setup { get :index }
       #
       #         should set_session[:foo]
       #         should_not set_session[:bar]
@@ -95,7 +95,7 @@ module Shoulda
       #
       #         it { should set_session.to('A candy bar') }
       #         it { should set_session.to(/bar/) }
-      #         it { should set_session[:foo].to('bar') }
+      #         it { should set_session[:foo].to('A candy bar') }
       #         it { should_not set_session[:foo].to('something else') }
       #       end
       #     end
@@ -103,11 +103,11 @@ module Shoulda
       #     # Minitest (Shoulda)
       #     class PostsControllerTest < ActionController::TestCase
       #       context 'GET #index' do
-      #         setup { get :show }
+      #         setup { get :index }
       #
       #         should set_session.to('A candy bar')
       #         should set_session.to(/bar/)
-      #         should set_session[:foo].to('bar')
+      #         should set_session[:foo].to('A candy bar')
       #         should_not set_session[:foo].to('something else')
       #       end
       #     end

@@ -110,8 +110,8 @@ module Shoulda
       # `to` takes either keyword arguments (`controller` and `action`) or a
       # string that represents the controller/action pair:
       #
-      #     route(:get, '/posts').to(action: index)
-      #     route(:get, '/posts').to(controller: :posts, action: index)
+      #     route(:get, '/posts').to(action: :index)
+      #     route(:get, '/posts').to(controller: :posts, action: :index)
       #     route(:get, '/posts').to('posts#index')
       #
       # If there are parameters in your route, then specify those too:

@@ -6,7 +6,7 @@ module Shoulda
       # take a blocklist of values, and inversely, can take values outside of
       # this list.
       #
-      # If your blocklist an array of values, use `in_array`:
+      # If your blocklist is an array of values, use `in_array`:
       #
       #     class Game
       #       include ActiveModel::Model
